@@ -193,6 +193,24 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Role after an owner is removed
+    |--------------------------------------------------------------------------
+    |
+    | The tenant role a member gets when they stop being an owner of a tenant
+    | (the owner role is removed and this role is assigned). Allowed values:
+    | the values of TenantRoles ("admin", "view_only", "customer"); "owner" is
+    | not allowed. Default "admin", which keeps existing projects unchanged. An
+    | application whose members are customers, not tenant administrators, sets
+    | "customer". Applies to the tenant panel and the admin panel "Remove owner"
+    | actions. No migration or env var is needed. The role must exist for the
+    | tenant (the role seeder and the role assignment create it when missing).
+    |
+    */
+
+    'owner_removed_role' => 'admin',
+
+    /*
+    |--------------------------------------------------------------------------
     | User name attributes
     |--------------------------------------------------------------------------
     |

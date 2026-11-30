@@ -4,6 +4,7 @@ namespace Slakbal\TenancyFoundation\Filament\Admin\Resources\Users\Tables;
 
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Facades\Filament;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\IconColumn;
@@ -82,7 +83,11 @@ class UserTenantsTable
                     ->label(__('Open tenant'))
                     ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                     ->authorize('view')
-                    ->url(fn (Model $record): string => TenantResource::getUrl('view', ['record' => $record])),
+                    ->url(function (Model $record): string {
+                        $resource = Filament::getModelResource($record) ?? TenantResource::class;
+
+                        return $resource::getUrl($resource::hasPage('view') ? 'view' : 'edit', ['record' => $record]);
+                    }),
                 MakeUserTenantOwnerAction::make(user: $user),
                 RemoveUserTenantOwnerAction::make(user: $user),
                 ManageTenantRolesAction::make(user: $user),

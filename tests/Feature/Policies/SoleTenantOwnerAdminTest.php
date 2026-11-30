@@ -6,6 +6,7 @@ use Slakbal\TenancyFoundation\Actions\Tenant\CreateTenant;
 use Slakbal\TenancyFoundation\Actions\Tenant\RemoveTenantOwner;
 use Slakbal\TenancyFoundation\Enums\Authorisation\AdminPermissions;
 use Slakbal\TenancyFoundation\Enums\Authorisation\AdminRoles;
+use Slakbal\TenancyFoundation\Enums\Authorisation\TenantRoles;
 use Slakbal\TenancyFoundation\Models\Admin;
 use Slakbal\TenancyFoundation\Models\User;
 
@@ -42,3 +43,21 @@ test('an admin can delete the former owner once another owner was added and they
 
     expect($admin->can('delete', $this->owner))->toBeTrue();
 });
+
+test('a removed owner gets the admin role by default and the configured role when owner_removed_role is set', function (?string $configured, TenantRoles $expected) {
+    if ($configured !== null) {
+        config(['tenancy-foundation.owner_removed_role' => $configured]);
+    }
+
+    app(AddTenantOwner::class)->handle($this->tenant, $this->member);
+    app(RemoveTenantOwner::class)->handle($this->tenant, $this->owner);
+
+    setPermissionsTeamId($this->tenant->getKey());
+    $this->owner->unsetRelation('roles');
+
+    expect($this->owner->hasRole($expected))->toBeTrue()
+        ->and($this->owner->hasRole(TenantRoles::OWNER))->toBeFalse();
+})->with([
+    'default' => [null, TenantRoles::ADMIN],
+    'customer' => ['customer', TenantRoles::CUSTOMER],
+]);

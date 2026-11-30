@@ -32,7 +32,7 @@ readonly class RemoveTenantOwner
 
             $tenant->members()->updateExistingPivot($owner->getKey(), ['is_owner' => false]);
 
-            $this->assignTenantRole->handle($owner, $tenant, TenantRoles::ADMIN, TenantRoles::OWNER);
+            $this->assignTenantRole->handle($owner, $tenant, TenantRoles::from(config('tenancy-foundation.owner_removed_role', TenantRoles::ADMIN->value)), TenantRoles::OWNER);
 
             collect([$actor, $owner])->filter()->each->unsetRelations();
         });

@@ -8,6 +8,7 @@ use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use Slakbal\TenancyFoundation\Actions\Tenant\RemoveTenantOwner;
+use Slakbal\TenancyFoundation\Enums\Authorisation\TenantRoles;
 
 class RemoveTenantOwnerAction
 {
@@ -20,7 +21,7 @@ class RemoveTenantOwnerAction
             ->visible(fn (Model $record): bool => static::canRemoveOwner($record))
             ->requiresConfirmation()
             ->modalHeading(fn (Model $record): string => __('Remove :name as owner?', ['name' => $record->name]))
-            ->modalDescription(__('The user stays a member of this tenant as an admin.'))
+            ->modalDescription(__('The user stays a member of this tenant as :role.', ['role' => TenantRoles::from(config('tenancy-foundation.owner_removed_role', TenantRoles::ADMIN->value))->getLabel()]))
             ->action(function (Model $record): void {
                 if (! static::canRemoveOwner($record)) {
                     return;

@@ -188,11 +188,9 @@
     "Roles updated.": "Roles updated.",
     "This user becomes an owner of this tenant, next to the existing owners.": "This user becomes an owner of this tenant, next to the existing owners.",
     ":name is now an owner of this tenant.": ":name is now an owner of this tenant.",
-    "The user stays a member of this tenant as an admin.": "The user stays a member of this tenant as an admin.",
     "Make :name an owner of :tenant?": "Make :name an owner of :tenant?",
     "This user becomes an owner of the tenant, next to the existing owners.": "This user becomes an owner of the tenant, next to the existing owners.",
     ":name is now an owner of :tenant.": ":name is now an owner of :tenant.",
-    "The user stays a member of the tenant as an admin.": "The user stays a member of the tenant as an admin.",
     "Remove ownership": "Remove ownership",
     "Remove :name as owner?": "Remove :name as owner?",
     ":name is no longer an owner of this tenant.": ":name is no longer an owner of this tenant.",
@@ -350,5 +348,6 @@
     "Colour": "Colour",
     "Reset to the default colour": "Reset to the default colour",
     "Everyone may sign in, except blocked domains and email addresses. An allow rule for an email address lets that person in even when their domain is blocked.": "Everyone may sign in, except blocked domains and email addresses. An allow rule for an email address lets that person in even when their domain is blocked.",
-    "Only allowed domains and email addresses may sign in, everyone else is refused. A block rule for an email address keeps that person out even when their domain is allowed.": "Only allowed domains and email addresses may sign in, everyone else is refused. A block rule for an email address keeps that person out even when their domain is allowed."
+    "Only allowed domains and email addresses may sign in, everyone else is refused. A block rule for an email address keeps that person out even when their domain is allowed.": "Only allowed domains and email addresses may sign in, everyone else is refused. A block rule for an email address keeps that person out even when their domain is allowed.",
+    "The user stays a member of this tenant as :role.": "The user stays a member of this tenant as :role."
 }
