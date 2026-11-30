@@ -286,7 +286,6 @@ Admin::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => 
 | `models.role_permission_change` | `Models\RolePermissionChange` | Audit rows written when role permissions change |
 | `seeders.admin_role_permissions` | `AdminRolePermissionsSeeder` | The seeder that defines the admin permission enums. Must be the package seeder or a subclass |
 | `seeders.tenant_role_permissions` | `TenantRolePermissionsSeeder` | The seeder that defines the tenant permission enums. Must be the package seeder or a subclass |
-| `owner_removed_role` | `'admin'` | Tenant role a member gets when they stop being an owner (the owner role is removed, this one is assigned). A `TenantRoles` value except `owner`: `admin`, `view_only` or `customer`. Applies to the tenant panel and the admin panel "Remove owner" actions. Set `customer` when your members are customers, not tenant administrators |
 | `user_name_attributes` | `['name']` | Name column(s), for example `['first_name', 'last_name']` |
 | `email_change_verification` | `true` | Email changes on the profile page take effect after the new address confirms (both panels) |
 | `features.invitations` | `true` | Invitations resource, accept page, invitation permissions and pruning |
